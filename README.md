@@ -1,5 +1,7 @@
 # 📦 Warehouse Management System (WMS)
 
+[![CI Pipeline](https://github.com/dennysapopescu/WMS/actions/workflows/ci.yml/badge.svg)](https://github.com/dennysapopescu/WMS/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/Tests-62%20passed-brightgreen)
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-brightgreen)
 ![React](https://img.shields.io/badge/React-18-blue)
@@ -8,7 +10,18 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8-blue)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ed)
 
-A full-stack Warehouse Management System built with Java, Spring Boot, React, and MySQL. The system models core warehouse operations including inventory management, inbound/outbound workflows, storage optimization, and order picking. It features optimistic locking for concurrency-safe stock updates, role-based access control, QR-based picking verification, reporting, and an interactive digital twin warehouse map.
+A full-stack, cloud-ready Warehouse Management System built with **Java 17**, **Spring Boot 3.4**, **React 18**, and **MySQL 8**. It digitizes core logistics operations — live inventory tracking, inbound/outbound fulfillment, and spatial storage optimization — featuring **concurrency-safe stock updates (optimistic locking)**, role-based access control (RBAC), Flyway schema evolutions, and an interactive **Digital Twin 2D warehouse map**.
+
+> [!TIP]
+> **⚡ Quick Evaluation & Demo Accounts**
+>
+> | Role | Username | Password | Scope & Key Capabilities |
+> |---|---|---|---|
+> | **Admin** | `admin` | `admin123` | Full control: Staff management, Catalog & Location CRUD, Stock adjustments, PDF/CSV exports |
+> | **Operator** | `operator` | `operator123` | Warehouse floor operations: Outbound order picking, QR camera verification, stock transfers |
+> | **Viewer** | `viewer` | `viewer123` | Read-only oversight: Real-time dashboard KPIs, Digital Twin spatial heatmap, stock catalog |
+>
+> 📖 **API Documentation:** Interactive Swagger UI available at `/swagger-ui/index.html` (OpenAPI 3 contract at `/v3/api-docs`).
 
 ## 📸 Application Preview
 
@@ -68,7 +81,12 @@ A full-stack Warehouse Management System built with Java, Spring Boot, React, an
 
 ## Why This Project
 
-This project goes beyond basic CRUD by modeling real-world warehouse operations and the engineering challenges involved in inventory management.
+Unlike generic CRUD applications, this system addresses real-world, high-throughput logistical challenges:
+- **Concurrency & Race Condition Prevention:** When multiple operators fulfill picking orders simultaneously from the same inventory line, standard reads/writes cause silent data loss. Implementing **Optimistic Locking (`@Version`)** guarantees atomic integrity at the JPA layer without the heavy database locks of pessimistic locking.
+- **Smart Slotting Heuristic (Consolidation):** Rather than arbitrary product placement, the slotting algorithm evaluates real-time physical rack capacity and prioritizes partially occupied locations, minimizing warehouse spatial fragmentation.
+- **Enterprise Security & Auditability:** Fine-grained Spring Security role-based access control (Admin, Operator, Viewer) paired with an automated append-only audit trail capturing operator identity, timestamp, and stock delta for all inventory transactions.
+- **Deterministic Schema Migrations:** Database state is governed strictly by **Flyway migrations (V1–V6)**, ensuring repeatable, automated deployments across development, CI containers, and production.
+- **Digital Twin & Hardware Emulation:** An interactive 2D spatial heatmap providing live warehouse visibility, coupled with dynamic QR generation (ZXing) and real-time device camera scanning (HTML5-QRCode) for pick verification.
 
 ## Key Features
 
